@@ -1,406 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Venkata Revanth Kumar Atmakuru - Software Engineer</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1224">
+<meta name="description" content="Venkata Revanth Kumar Atmakuru — Senior Software Engineer specializing in Python backend systems, AWS cloud infrastructure, and ML engineering.">
+<title>Revanth Kumar | Backend & Cloud Engineer</title>
+<link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-    <div class="theme-toggle" onclick="toggleTheme()">
-        <i class="fas fa-moon"></i>
-    </div>
-    <div class="container">
-        <header>
-            <div class="profile-header">
-                <div class="profile-info">
-                    <h1>Venkata Revanth Kumar Atmakuru</h1>
-                    <h2>Software Engineer</h2>
-                    <p class="location"><i class="fas fa-map-marker-alt"></i> Hyderabad, Telangana, India</p>
-                </div>
-            </div>
-        </header>
-
-        <!-- Portfolio Overview Section - Commented Out
-        <div class="summary-section">
-            <h2>Portfolio Overview</h2>
-            <div class="summary-content">
-                <div class="summary-item">
-                    <h3>Skills</h3>
-                    <div class="summary-stat" id="skillCount">0</div>
-                    <p>Professional skills across various technologies and tools</p>
-                </div>
-                <div class="summary-item">
-                    <h3>Projects</h3>
-                    <div class="summary-stat" id="projectCount">0</div>
-                    <p>Completed projects showcasing expertise</p>
-                </div>
-                <div class="summary-item">
-                    <h3>Experience</h3>
-                    <div class="summary-stat">3+</div>
-                    <p>Years of professional experience</p>
-                </div>
-                <div class="summary-item">
-                    <h3>Interests</h3>
-                    <div class="summary-stat" id="hobbyCount">0</div>
-                    <p>Areas of personal interest and growth</p>
-                </div>
-            </div>
-        </div>
-        -->
-
-        <section class="contact-info">
-            <div class="contact-item">
-                <i class="fas fa-phone"></i>
-                <a href="tel:+918374801372">+91 8374801372</a>
-            </div>
-            <div class="contact-item">
-                <i class="fas fa-envelope"></i>
-                <a href="mailto:revanthatmakuru98@gmail.com">revanthatmakuru98@gmail.com</a>
-            </div>
-            <div class="contact-item">
-                <i class="fab fa-linkedin"></i>
-                <a href="https://www.linkedin.com/in/venkata-revanth-kumar-atmakuru-116766175/" target="_blank">LinkedIn Profile</a>
-            </div>
-            <div class="contact-item">
-                <i class="fab fa-github"></i>
-                <a href="https://github.com/revanth98-bit" target="_blank">GitHub Profile</a>
-            </div>
-            <div class="contact-item">
-                <i class="fab fa-instagram"></i>
-                <a href="https://www.instagram.com/rev1nthkumar/" target="_blank">Instagram Profile</a>
-            </div>
-        </section>
-
-        <main>
-           <!--<section class="works">
-                <h3>My Works</h3>
-                <div id="worksList" class="works-grid">
-                     Works will be loaded here
-                </div>
-            </section>-->
-
-            <section class="about">
-                <h3>About Me</h3>
-                <p>Software Engineer with 3.3 years of experience specializing in Python3, Flask, Django, FastAPI, PostgreSQL, and DevOps. 
-                Skilled in developing web applications, managing databases, and automating deployment processes to enhance efficiency and 
-                performance. Proficient in REST API development.</p>
-            </section>
-
-            <section class="skills">
-                <h3>Technical Skills</h3>
-                <div class="skills-container">
-                    <div class="skills-scroll" id="skillsScroll">
-                        <!-- Skills will be loaded dynamically -->
-                    </div>
-                </div>
-            </section>
-
-            <section class="interests">
-                <h3>Hobbies & Interests</h3>
-                <div id="hobbiesList" class="hobbies-grid">
-                    <!-- Hobbies will be loaded here -->
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <p>&copy; 2024 Venkata Revanth Kumar Atmakuru</p>
-<!--             <p>&copy; 2024 Venkata Revanth Kumar Atmakuru <a href="admin.html" class="admin-link">Admin</a></p> -->
-        </footer>
-    </div>
-
-    <script>
-        // Theme toggle functionality
-        function toggleTheme() {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
-        }
-
-        function updateThemeIcon(theme) {
-            const themeIcon = document.querySelector('.theme-toggle i');
-            themeIcon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-        }
-
-        function initTheme() {
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            updateThemeIcon(savedTheme);
-        }
-
-        // Initialize theme when the page loads
-        document.addEventListener('DOMContentLoaded', () => {
-            initTheme();
-            loadSkills();
-            loadHobbies();
-        });
-
-        // Get default hobbies if none exist
-        function getDefaultHobbies() {
-            return [
-                {
-                    id: 1,
-                    name: "AI Driven Development",
-                    iconType: "fontawesome",
-                    iconValue: "fas fa-robot"
-                },
-                {
-                    id: 2,
-                    name: "Latest Tech News",
-                    iconType: "fontawesome",
-                    iconValue: "fas fa-newspaper"
-                },
-                {
-                    id: 3,
-                    name: "Reading Books",
-                    iconType: "fontawesome",
-                    iconValue: "fas fa-book-reader"
-                },
-                {
-                    id: 4,
-                    name: "Playing Badminton",
-                    iconType: "custom",
-                    iconValue: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.5 1.5c-2.5 0-4.5 2-4.5 4.5 0 1.4.6 2.7 1.7 3.5L11.9 14c-.3-.2-.6-.3-1-.3-1 0-1.8.8-1.8 1.8s.8 1.8 1.8 1.8 1.8-.8 1.8-1.8c0-.4-.1-.7-.3-1l3.9-4.8c.8 1 2.1 1.7 3.5 1.7 2.5 0 4.5-2 4.5-4.5s-2-4.5-4.5-4.5zM9 16.2c-.4 0-.8-.3-.8-.8s.3-.8.8-.8.8.3.8.8zm9.5-6.2c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5z"/></svg>'
-                },
-                {
-                    id: 5,
-                    name: "Bike Riding",
-                    iconType: "fontawesome",
-                    iconValue: "fas fa-motorcycle"
-                },
-                {
-                    id: 6,
-                    name: "Traveling",
-                    iconType: "fontawesome",
-                    iconValue: "fas fa-plane-departure"
-                }
-            ];
-        }
-
-        // Get hobby icon based on type
-        function getHobbyIcon(hobby) {
-            switch (hobby.iconType) {
-                case 'fontawesome':
-                    return `<i class="${hobby.iconValue}"></i>`;
-                case 'devicon':
-                    return `<img src="${hobby.iconValue}" alt="${hobby.name}">`;
-                case 'custom':
-                    if (hobby.iconValue.startsWith('data:image')) {
-                        return `<img src="${hobby.iconValue}" alt="${hobby.name}">`;
-                    }
-                    return hobby.iconValue;
-                default:
-                    return '<i class="fas fa-star"></i>';
-            }
-        }
-
-        // Get default skills if none exist
-        function getDefaultSkills() {
-            return [
-                {
-                    id: 1,
-                    name: "Python3",
-                    iconType: "fontawesome",
-                    iconValue: "fab fa-python"
-                },
-                {
-                    id: 2,
-                    name: "HTML5",
-                    iconType: "fontawesome",
-                    iconValue: "fab fa-html5"
-                },
-                {
-                    id: 3,
-                    name: "CSS3",
-                    iconType: "fontawesome",
-                    iconValue: "fab fa-css3-alt"
-                },
-                {
-                    id: 4,
-                    name: "JavaScript",
-                    iconType: "fontawesome",
-                    iconValue: "fab fa-js"
-                },
-                {
-                    id: 5,
-                    name: "Django",
-                    iconType: "devicon",
-                    iconValue: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg"
-                },
-                {
-                    id: 6,
-                    name: "Flask",
-                    iconType: "devicon",
-                    iconValue: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg"
-                },
-                {
-                    id: 7,
-                    name: "FastAPI",
-                    iconType: "custom",
-                    iconValue: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.375 0 0 5.375 0 12c0 6.627 5.375 12 12 12 6.626 0 12-5.373 12-12 0-6.625-5.373-12-12-12zm-.624 21.62v-7.528H7.19L13.203 2.38v7.528h4.029L11.376 21.62z"/></svg>'
-                },
-                {
-                    id: 8,
-                    name: "AWS",
-                    iconType: "fontawesome",
-                    iconValue: "fab fa-aws"
-                },
-                {
-                    id: 9,
-                    name: "Docker",
-                    iconType: "fontawesome",
-                    iconValue: "fab fa-docker"
-                },
-                {
-                    id: 10,
-                    name: "PostgreSQL",
-                    iconType: "devicon",
-                    iconValue: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
-                }
-            ];
-        }
-
-        // Load skills from localStorage
-        function loadSkills() {
-            const skills = getDefaultSkills();
-            const skillsScroll = document.getElementById('skillsScroll');
-            
-            if (!skillsScroll) {
-                console.error('Skills scroll container not found');
-                return;
-            }
-
-            // Generate skills HTML
-            const skillsHTML = skills.map(skill => `
-                <div class="skill-item" title="${skill.name}">
-                    ${getSkillIcon(skill)}
-                    <span>${skill.name}</span>
-                </div>
-            `).join('');
-
-            // Add skills twice for infinite scroll effect
-            skillsScroll.innerHTML = skillsHTML + skillsHTML;
-        }
-
-        // Get skill icon based on type
-        function getSkillIcon(skill) {
-            switch (skill.iconType) {
-                case 'fontawesome':
-                    return `<i class="${skill.iconValue}"></i>`;
-                case 'devicon':
-                    return `<img src="${skill.iconValue}" alt="${skill.name}">`;
-                case 'custom':
-                    if (skill.iconValue.startsWith('data:image')) {
-                        return `<img src="${skill.iconValue}" alt="${skill.name}">`;
-                    }
-                    return skill.iconValue;
-                default:
-                    return '<i class="fas fa-code"></i>';
-            }
-        }
-
-        // Load hobbies from localStorage
-        function loadHobbies() {
-            const hobbies = getDefaultHobbies();
-            const hobbiesList = document.getElementById('hobbiesList');
-            
-            if (!hobbiesList) {
-                console.error('Hobbies list container not found');
-                return;
-            }
-
-            hobbiesList.innerHTML = hobbies.map(hobby => `
-                <div class="hobby-card">
-                    <div class="hobby-icon">
-                        ${getHobbyIcon(hobby)}
-                    </div>
-                    <h4>${hobby.name}</h4>
-                </div>
-            `).join('');
-        }
-
-        // Load personal info from localStorage
-        function loadPersonalInfo() {
-            const defaultInfo = {
-                fullName: "Venkata Revanth Kumar Atmakuru",
-                title: "Software Engineer",
-                location: "Hyderabad, Telangana, India",
-                phone: "+91 8374801372",
-                email: "revanthatmakuru98@gmail.com",
-                linkedin: "https://www.linkedin.com/in/venkata-revanth-kumar-atmakuru-116766175/",
-                github: "https://github.com/revanth98-bit",
-                instagram: "https://www.instagram.com/rev1nthkumar/"
-            };
-
-            const info = JSON.parse(localStorage.getItem('portfolioPersonalInfo')) || defaultInfo;
-
-            // Update the DOM with personal info
-            document.querySelector('.profile-info h1').textContent = info.fullName;
-            document.querySelector('.profile-info h2').textContent = info.title;
-            document.querySelector('.location').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${info.location}`;
-            
-            // Update contact information
-            document.querySelector('.contact-item a[href^="tel:"]').href = `tel:${info.phone}`;
-            document.querySelector('.contact-item a[href^="tel:"]').textContent = info.phone;
-            
-            document.querySelector('.contact-item a[href^="mailto:"]').href = `mailto:${info.email}`;
-            document.querySelector('.contact-item a[href^="mailto:"]').textContent = info.email;
-            
-            document.querySelector('.contact-item a[href*="linkedin"]').href = info.linkedin;
-            document.querySelector('.contact-item a[href*="github"]').href = info.github;
-            document.querySelector('.contact-item a[href*="instagram"]').href = info.instagram;
-        }
-    </script>
-
-    <style>
-        .theme-toggle {
-            position: fixed;
-            top: 1rem;
-            right: 1rem;
-            padding: 0.5rem;
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 2px 4px var(--shadow-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            z-index: 1000;
-            width: 35px;
-            height: 35px;
-        }
-
-        .theme-toggle:hover {
-            transform: scale(1.1);
-            box-shadow: 0 4px 8px var(--hover-shadow);
-        }
-
-        .theme-toggle i {
-            font-size: 1rem;
-            color: var(--text-color);
-        }
-
-        @media (max-width: 768px) {
-            .theme-toggle {
-                top: 0.75rem;
-                right: 0.75rem;
-                width: 32px;
-                height: 32px;
-                padding: 0.4rem;
-            }
-            
-            .theme-toggle i {
-                font-size: 0.9rem;
-            }
-        }
-    </style>
-</body>
-</html> 
+<a class="skip" href="#main">Skip to content</a>
+<header class="navigation wrap">
+  <a class="brand" href="#top" aria-label="Revanth home"><span class="brand-mark">RK</span> Revanth<span class="dot">.</span></a>
+  <nav aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="main">
+<section id="top" class="hero wrap">
+  <div class="hero-copy"><div class="eyebrow"><span class="signal"></span> BACKEND ENGINEERING · CLOUD · ML SYSTEMS</div>
+  <h1>Building dependable systems that <span>scale.</span></h1>
+  <p class="hero-lead">I'm <strong>Venkata Revanth Kumar Atmakuru</strong>, a Senior Software Engineer based in Hyderabad. I work across Python backend development, AWS infrastructure, data-intensive services, and machine learning workflows.</p>
+  <div class="actions"><a class="btn primary" href="#work">Explore my work <span aria-hidden="true">↗</span></a><a class="btn ghost" href="https://github.com/revanth98-bit" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <div class="hero-foot"><span>Python & FastAPI</span><span>AWS & distributed systems</span><span>Data & ML infrastructure</span></div></div>
+  <div class="hero-visual" aria-hidden="true"><div class="diagram-title">SERVICE ARCHITECTURE / 001</div><div class="node input">API requests</div><div class="connector vertical"></div><div class="node core">FastAPI <small>backend services</small></div><div class="branch"><span></span><span></span></div><div class="diagram-bottom"><div class="node tiny">Queues<br><small>Async processing</small></div><div class="node tiny">Storage<br><small>Data layer</small></div></div><div class="diagram-caption">Design for reliability, optimize for impact.</div></div>
+</section>
+<section class="section muted" id="about"><div class="wrap section-grid"><div><div class="kicker">01 / ABOUT</div><h2>Engineering beyond the endpoint.</h2></div><div><p>I build and improve backend platforms—from REST APIs and business workflows to asynchronous workers, database performance, and cloud-based ML training systems. My approach combines pragmatic software design with measurable operational improvements.</p><p>Currently at <strong>Soulax</strong>, I work on backend services and AI/ML infrastructure. Previously at <strong>Innomick</strong>, I contributed to products spanning sustainable agriculture, financial analytics, climate resilience and wellness.</p><p>I'm also pursuing an <strong>M.Sc. in Data Science & AI at BITS Pilani</strong> (expected 2027).</p></div></div></section>
+<section class="section wrap" id="experience"><div class="kicker">02 / EXPERIENCE</div><h2>Selected professional impact.</h2><p class="section-intro">Representative contributions from production engineering work. Company implementations and customer data remain private.</p>
+<div class="impact-grid">
+<article class="impact"><div class="impact-label">CLOUD OPTIMIZATION</div><strong class="impact-stat">60–80%</strong><h3>Estimated infrastructure cost reduction</h3><p>Helped migrate ML training workflows from EC2-based orchestration to SageMaker, optimizing dataset access and GPU utilization.</p></article>
+<article class="impact"><div class="impact-label">MODEL TRAINING</div><strong class="impact-stat">18h → 7h</strong><h3>Brand model training time</h3><p>Used FSx-backed data access and improved multi-GPU execution in PyTorch to reduce repeated data transfer and processing overhead.</p></article>
+<article class="impact"><div class="impact-label">DATABASE PERFORMANCE</div><strong class="impact-stat">80%+</strong><h3>SQL execution time reduction</h3><p>Restructured a complex multi-table SQL Server query to reduce execution time from approximately five minutes to under one minute.</p></article>
+</div>
+<div class="timeline"><div class="job"><div><span class="company">SOULAX</span><div class="period">May 2025 — Present</div></div><div><h3>Senior Software Engineer</h3><p>Backend services, multi-day delivery lifecycle logic, ML training optimization, and design of event-driven embedding ingestion workflows using ECS Fargate, messaging, S3 and pgvector. Embedding service integration remains in progress.</p><span class="stack">FastAPI · AWS · SageMaker · SQS · PostgreSQL · pgvector</span></div></div>
+<div class="job"><div><span class="company">INNOMICK</span><div class="period">Feb 2022 — May 2025</div></div><div><h3>Engineering Consultant / Associate Software Engineer</h3><p>Developed backend systems for EarthSmart AI, Hpy, AWARE / EO4ARM, and Sherlock AI. EarthSmart AI was a separate company supported by Innomick; I contributed as a member of Innomick's internal engineering team, not as a separate employee.</p><span class="stack">Python · FastAPI · Django · Flask · PostgreSQL · GraphDB · AWS / GCP</span></div></div></div>
+</section>
+<section class="section muted" id="work"><div class="wrap"><div class="kicker">03 / SELECTED WORK</div><h2>Projects & engineering case studies.</h2><p class="section-intro">Public repositories are linked where available. Professional case studies summarize experience without exposing proprietary code.</p>
+<div class="project-grid"><article class="project"><div class="project-top"><span class="type">PUBLIC REPOSITORY · COURSEWORK</span><span class="status">Documented demo</span></div><h3>Mini Production ML System</h3><p>A reproducible binary-classification demonstration with a scikit-learn pipeline, held-out evaluation, a FastAPI prediction endpoint, tests, and local API benchmarking. Research/educational use only—not a clinically validated model.</p><div class="chips"><span>Python</span><span>scikit-learn</span><span>FastAPI</span><span>pytest</span></div><a href="https://github.com/revanth98-bit/mini-production-ml-system/tree/develop" target="_blank" rel="noopener noreferrer">View repository ↗</a></article>
+<article class="project"><div class="project-top"><span class="type">PROFESSIONAL CASE STUDY</span><span class="status">Work experience</span></div><h3>ML Training Infrastructure Optimization</h3><p>Modernized training workflows using SageMaker, FSx and multi-GPU processing. Focused on eliminating repeated data downloads, reducing training duration and controlling infrastructure costs.</p><div class="chips"><span>SageMaker</span><span>FSx</span><span>PyTorch</span><span>AWS</span></div><span class="nonlink">Implementation code is proprietary</span></article>
+<article class="project"><div class="project-top"><span class="type">PROFESSIONAL CASE STUDY</span><span class="status">MVP work</span></div><h3>EarthSmart AI — Sustainable Agriculture</h3><p>Built a FastAPI backend foundation for a carbon credit and agriculture platform, integrating relational and graph data alongside Google Earth Engine-based geospatial analysis.</p><div class="chips"><span>FastAPI</span><span>GraphDB</span><span>PostgreSQL</span><span>Google Earth Engine</span></div><span class="nonlink">Company project — no public source</span></article>
+</div></div></section>
+<section class="section wrap" id="skills"><div class="kicker">04 / TOOLKIT</div><h2>Core engineering toolkit.</h2><div class="skills-grid"><div><h3>Backend</h3><p>Python, FastAPI, Django, Flask, REST APIs, WebSockets</p></div><div><h3>Data</h3><p>PostgreSQL, SQL Server, MongoDB, Redis, pgvector</p></div><div><h3>Cloud & Infrastructure</h3><p>AWS EC2, ECS/Fargate, Lambda, S3, SQS, SNS, SageMaker, Docker, GitHub Actions</p></div><div><h3>Machine Learning</h3><p>PyTorch, embedding pipelines, model training workflows, scikit-learn</p></div></div></section>
+<section class="section contact-section" id="contact"><div class="wrap contact-grid"><div><div class="kicker">05 / CONTACT</div><h2>Let's build something useful.</h2><p>Open to conversations about Python backend engineering, cloud platforms, and ML infrastructure.</p></div><div class="contact-links"><a href="mailto:revanthatmakuru98@gmail.com">Email me <span>↗</span></a><a href="https://www.linkedin.com/in/venkata-revanth-kumar-atmakuru-116766175/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span>↗</span></a><a href="https://github.com/revanth98-bit" target="_blank" rel="noopener noreferrer">Explore GitHub <span>↗</span></a></div></div></section>
+</main><footer class="wrap footer"><span>© <span id="year">2026</span> Revanth Kumar</span><span>Built with HTML & CSS · Hosted on GitHub Pages</span></footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body></html>
